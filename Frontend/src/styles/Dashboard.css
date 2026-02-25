@@ -5,7 +5,8 @@
   align-items: center;
   padding: 15px 30px;
   background-color: #e0db3b;
-  color: rgb(0, 0, 0);
+  position: relative;
+  z-index: 1000;   /* ADD THIS */
 }
 
 .navbar-left h2 {
@@ -15,8 +16,25 @@
 .navbar-right {
   display: flex;
   align-items: center;
+  gap: 20px;
 }
 
+/* Products Button */
+.products-btn {
+  padding: 6px 15px;
+  background-color: white;
+  color: #2e7d32;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.products-btn:hover {
+  background-color: #e8f5e9;
+}
+
+/* Profile */
 .profile-wrapper {
   position: relative;
 }
@@ -34,31 +52,21 @@
   color: white;
 }
 
-/* ---------- Profile Dropdown ---------- */
+/* Dropdown */
 .profile-dropdown {
   position: absolute;
   right: 0;
   top: 48px;
   background: white;
-  color: #111827;
   padding: 15px;
-  width: 220px;
+  width: 250px;
   border-radius: 10px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  z-index: 1000;
-}
-
-.profile-dropdown p {
-  margin: 6px 0;
-  font-size: 14px;
-}
-
-.profile-dropdown p strong {
-  font-size: 15px;
+  z-index: 2000;   /* ADD THIS */
 }
 
 .profile-dropdown button {
-  margin-top: 12px;
+  margin-top: 10px;
   width: 100%;
   background: #dc2626;
   color: white;
@@ -66,129 +74,42 @@
   padding: 8px;
   border-radius: 6px;
   cursor: pointer;
-  font-weight: 600;
-  transition: background 0.3s ease;
 }
 
-.profile-dropdown button:hover {
-  background: #b91c1c;
-}
-
-/* ---------- Dashboard Container ---------- */
+/* ---------- Dashboard Background ---------- */
 .dashboard-container {
   position: relative;
-  min-height: calc(100vh - 60px);
+  height: 90vh;
+  background-color: #2e7d32; /* GREEN */
   overflow: hidden;
 }
 
-.background-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 0;
-}
-
 .background-image {
+  position: absolute;
   width: 100%;
   height: 100%;
-  background-image: url('https://ecobazar-ecommerce.vercel.app/_next/image?url=%2Fimages%2FBannar.png&w=3840&q=75'); /* Update this path */
+  background-image: url("../assets/Bannar.png");
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
-  transition: transform 0.3s ease;
-}
-
-.background-link:hover .background-image {
-  transform: scale(1.05);
+  opacity: 0.9;
+  z-index: 0;
 }
 
 .content-overlay {
   position: relative;
-  z-index: 1;
-  padding: 2rem;
+  z-index: 2;
   text-align: center;
+  padding-top: 200px;
 }
 
 .content-overlay h2 {
   color: white;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-}
-
-.dashboard-card {
-  background: white;
-  width: 500px;
-  padding: 40px;
-  border-radius: 14px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-}
-
-.dashboard-card h2 {
-  text-align: center;
-  margin-bottom: 30px;
-  color: #1f2937;
-  font-size: 28px;
-}
-
-.user-info {
-  background: #f9fafb;
-  padding: 25px;
-  border-radius: 10px;
-  margin-bottom: 25px;
-}
-
-.user-info h3 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: #374151;
-  font-size: 20px;
-  border-bottom: 2px solid #16a34a;
-  padding-bottom: 10px;
-}
-
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.info-row:last-child {
-  border-bottom: none;
-}
-
-.info-row .label {
-  font-weight: 600;
-  color: #6b7280;
-}
-
-.info-row .value {
-  color: #1f2937;
-  font-weight: 500;
-}
-
-.logout-btn {
-  width: 100%;
-  padding: 12px;
-  background: #dc2626;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.logout-btn:hover {
-  background: #b91c1c;
+  font-size: 40px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .loading {
   text-align: center;
   margin-top: 100px;
   font-size: 20px;
-  color: white;
 }

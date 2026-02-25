@@ -18,13 +18,19 @@ function Dashboard({ onLogout }) {
 
   return (
     <>
-      {/* Navbar */}
       <nav className="navbar">
         <div className="navbar-left">
           <h2>EcoBazar</h2>
         </div>
 
         <div className="navbar-right">
+          <button
+            className="products-btn"
+            onClick={() => navigate("/products")}
+          >
+            Products
+          </button>
+
           <div className="profile-wrapper">
             <div
               className="profile-icon"
@@ -35,9 +41,9 @@ function Dashboard({ onLogout }) {
 
             {showProfile && (
               <div className="profile-dropdown">
-                <p><strong>Name:</strong> {user?.name || "-"}</p>
-                <p><strong>Email:</strong> {user?.email || "-"}</p>
-                <p><strong>Phone:</strong> {user?.phone || "-"}</p>
+                <p><strong>Name:</strong> {user?.name}</p>
+                <p><strong>Email:</strong> {user?.email}</p>
+                <p><strong>Phone:</strong> {user?.phone}</p>
                 <button onClick={handleLogout}>Logout</button>
               </div>
             )}
@@ -45,16 +51,9 @@ function Dashboard({ onLogout }) {
         </div>
       </nav>
 
-      {/* Dashboard Content with Background Image Link */}
       <div className="dashboard-container">
-        <a 
-          href="https://ecobazar-ecommerce.vercel.app/_next/image?url=%2Fimages%2FBannar.png&w=3840&q=75" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="background-link"
-        >
-          <div className="background-image"></div>
-        </a>
+        <div className="background-image"></div>
+
         <div className="content-overlay">
           <h2>Welcome to EcoBazar!</h2>
         </div>
