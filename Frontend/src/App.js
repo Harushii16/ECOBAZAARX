@@ -5,18 +5,42 @@ import Login from "./components/Login";
 import Signup from "./components/Signup";
 import Dashboard from "./components/Dashboard";
 import ForgotPassword from "./components/ForgotPassword";
+import ProductCatalog from "./components/ProductCatalog";
+import ProductDetail from "./components/ProductDetail";
+import CartPage from "./components/CartPage";
+import CheckoutPage from "./components/CheckoutPage";
+import Footer from "./components/Footer";
 
-import { isAuthenticated, getStoredUser } from "./services/authService";
+import { isAuthenticated, getStoredUser, logout } from "./services/authService";
+import { CartProvider } from "./context/CartContext";
+import { ToastProvider } from "./context/ToastContext";
+
+// Helper component for Protected Routes
+const ProtectedRoute = ({ user, children, adminOnly = false }) => {
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (adminOnly && user.role !== "ADMIN") {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return children;
+};
 
 function App() {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  // Check login on app load
   useEffect(() => {
-    if (isAuthenticated()) {
-      const storedUser = getStoredUser();
-      setUser(storedUser);
-    }
+    const checkAuth = () => {
+      if (isAuthenticated()) {
+        const storedUser = getStoredUser();
+        setUser(storedUser);
+      }
+      setLoading(false);
+    };
+    checkAuth();
   }, []);
 
   const handleLoginSuccess = (userData) => {
@@ -28,65 +52,103 @@ function App() {
   };
 
   const handleLogout = () => {
+    logout();
     setUser(null);
   };
 
+  if (loading) return <div className="loader">Initializing app...</div>;
+
   return (
-    <BrowserRouter>
-      <Routes>
-        {/* Public Routes */}
-        <Route
-          path="/login"
-          element={
-            user ? (
-              <Navigate to="/dashboard" />
-            ) : (
-              <Login
-                goToSignup={() => {}}
-                onLoginSuccess={handleLoginSuccess}
-              />
-            )
-          }
-        />
+    <ToastProvider>
+      <CartProvider>
+        <BrowserRouter>
+          <Routes>
+          {/* Public Routes */}
+          <Route
+            path="/login"
+            element={
+              user ? (
+                <Navigate to="/dashboard" />
+              ) : (
+                <Login onLoginSuccess={handleLoginSuccess} />
+              )
+            }
+          />
 
-        <Route
-          path="/signup"
-          element={
-            user ? (
-              <Navigate to="/dashboard" />
-            ) : (
-              <Signup
-                goToLogin={() => {}}
-                onSignupSuccess={handleSignupSuccess}
-              />
-            )
-          }
-        />
+          <Route
+            path="/signup"
+            element={
+              user ? (
+                <Navigate to="/dashboard" />
+              ) : (
+                <Signup onSignupSuccess={handleSignupSuccess} />
+              )
+            }
+          />
 
-        <Route
-          path="/forgot-password"
-          element={user ? <Navigate to="/dashboard" /> : <ForgotPassword />}
-        />
+          <Route
+            path="/forgot-password"
+            element={user ? <Navigate to="/dashboard" /> : <ForgotPassword />}
+          />
 
-        {/* Protected Route */}
-        <Route
-          path="/dashboard"
-          element={
-            user ? (
-              <Dashboard user={user} onLogout={handleLogout} />
-            ) : (
-              <Navigate to="/login" />
-            )
-          }
-        />
+          {/* User Dashboard */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <Dashboard user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
 
-        {/* Default Route */}
-        <Route
-          path="*"
-          element={<Navigate to={user ? "/dashboard" : "/login"} />}
-        />
-      </Routes>
-    </BrowserRouter>
+          {/* Product List */}
+          <Route
+            path="/products"
+            element={
+              <ProtectedRoute user={user}>
+                <ProductCatalog />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Product Details */}
+          <Route
+            path="/products/:id"
+            element={
+              <ProtectedRoute user={user}>
+                <ProductDetail />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Smart Cart + Checkout */}
+          <Route
+            path="/cart"
+            element={
+              <ProtectedRoute user={user}>
+                <CartPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <ProtectedRoute user={user}>
+                <CheckoutPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Default Redirect */}
+          <Route
+            path="*"
+            element={<Navigate to={user ? "/dashboard" : "/login"} />}
+          />
+          </Routes>
+          <Footer />
+        </BrowserRouter>
+      </CartProvider>
+    </ToastProvider>
   );
 }
 
